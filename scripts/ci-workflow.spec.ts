@@ -2335,3 +2335,13 @@ it('runs real-API E2E only when explicitly enabled and the event is trusted', ()
     expect(result).toBe(expected)
   }
 })
+
+
+it('keeps routine Dependabot version PRs disabled for each configured ecosystem', () => {
+  const config = loadWorkflow('.github/dependabot.yml')
+  if (!Array.isArray(config.updates)) throw new TypeError('Dependabot must define updates')
+  expect(config.updates).toHaveLength(3)
+  for (const update of config.updates) {
+    expect(update).toMatchObject({ 'open-pull-requests-limit': 0 })
+  }
+})
