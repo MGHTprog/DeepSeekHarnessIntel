@@ -2315,3 +2315,23 @@ describe('Policy workflows', () => {
     expect(run).toContain('"$CHECK_MODE" = block')
   })
 })
+
+
+it('runs real-API E2E only when explicitly enabled and the event is trusted', () => {
+  const job = workflowJob(loadWorkflow('.github/workflows/e2e.yml'), 'e2e')
+  if (typeof job.if !== 'string') throw new TypeError('E2E must define its opt-in guard')
+  for (const [enabled, event, fork, author, expected] of [
+    ['', 'push', false, 'owner', false],
+    ['false', 'schedule', false, 'owner', false],
+    ['true', 'push', false, 'owner', true],
+    ['true', 'pull_request', false, 'owner', true],
+    ['true', 'pull_request', true, 'contributor', false],
+    ['true', 'pull_request', false, 'dependabot[bot]', false],
+  ] as const) {
+    const result: unknown = runInNewContext(job.if, {
+      vars: { DSH_ENABLE_REAL_API_E2E: enabled },
+      github: { event_name: event, event: { pull_request: { head: { repo: { fork } }, user: { login: author } } } },
+    }, { timeout: 1000 })
+    expect(result).toBe(expected)
+  }
+})
