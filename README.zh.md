@@ -1,6 +1,19 @@
-# DeepSeek Harness
+# DeepSeekHarnessIntel
 
 [English](README.md) | 中文
+
+基于 DeepSeek Harness 的独立 Intel macOS 社区版本，并非 DeepSeek 官方发行版。支持独立应用标识、Intel GPU 选择及固定版本的默认插件集。
+
+- 应用名：`DeepSeekHarnessIntel.app`，支持 Intel Mac、macOS 13 及以上。
+- 插件及数据：`~/.dsh-intel`；用户技能：`~/.agents-intel`，与官方版独立。
+- [插件清单、版本与许可证](INTEL-PLUGINS.md)。构建不读取用户密钥、聊天记录或私人插件配置。
+- 使用 `package.json` 指定的 Node、pnpm，执行 `pnpm install --frozen-lockfile`，再执行 `pnpm run package:desktop:mac:x64:unsigned`。
+- 本地临时签名，无 Apple 公证。
+
+以下为上游文档。
+
+# DeepSeek Harness
+
 
 DeepSeek Harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的开源 agent harness（智能体框架）。
 

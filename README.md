@@ -1,6 +1,19 @@
-# DeepSeek Harness
+# DeepSeekHarnessIntel
 
 English | [中文](README.zh.md)
+
+Independent Intel macOS community build of DeepSeek Harness, with an isolated application identity, Intel GPU selection and a pinned integrated plugin preset. This project is not an official DeepSeek release.
+
+- Application: `DeepSeekHarnessIntel.app`; macOS 13+ on Intel.
+- Data and plugins: `~/.dsh-intel`; user skills: `~/.agents-intel`.
+- [Integrated plugins and licenses](INTEL-PLUGINS.md). No user credentials or conversations are included.
+- Build with the Node and pnpm versions declared in `package.json`: `pnpm install --frozen-lockfile`, then `pnpm run package:desktop:mac:x64:unsigned`.
+- Local builds use ad-hoc signing and are not Apple-notarized.
+
+Upstream documentation follows.
+
+# DeepSeek Harness
+
 
 DeepSeek Harness (`dsh`) is an open-source agent harness developed by [DeepSeek AI](https://deepseek.com).
 
