@@ -1,6 +1,7 @@
 /** Public, pinned plugin preset; contains no machine configuration or credentials. */
 export const INTEL_PLUGINS = {
   'dependencies': {
+    '@deepseek-ai/dsh-subagent-codex': '0.2.3-alpha.3',
     '@linxin666/dsh-client-ui-git-graph': '0.4.14',
     '@linxin666/dsh-ssh': '0.4.22',
     '@liustack/modlens': '3.27.6',

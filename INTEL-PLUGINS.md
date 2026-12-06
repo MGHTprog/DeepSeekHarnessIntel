@@ -4,7 +4,7 @@ This independent community distribution is based on DeepSeek Harness. Plugins re
 
 | Package | Pinned version | License | Upstream |
 |---|---|---|---|
-| @deepseek-ai/dsh-subagent-codex | 0.2.3-alpha.2 | MIT | https://github.com/deepseek-ai/deepseek-harness |
+| @deepseek-ai/dsh-subagent-codex | 0.2.3-alpha.3 | MIT | https://github.com/deepseek-ai/deepseek-harness |
 | @linxin666/dsh-client-ui-git-graph | 0.4.14 | Apache-2.0 | https://github.com/zhu1090093659/dsh-web |
 | @linxin666/dsh-ssh | 0.4.22 | Apache-2.0 | https://github.com/zhu1090093659/dsh-web |
 | @liustack/modlens | 3.27.6 | MIT | https://github.com/liustack/modlens |

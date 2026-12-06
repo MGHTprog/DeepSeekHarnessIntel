@@ -20,3 +20,8 @@ it('seeds the public plugin preset once and preserves subsequent uninstall decis
     expect(readFileSync(path, 'utf8')).toBe(JSON.stringify(manifest))
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
+
+it('pins the optional official Codex plugin to the bundled Harness version', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../../../package.json', import.meta.url), 'utf8')) as { version: string }
+  expect(INTEL_PLUGINS.dependencies['@deepseek-ai/dsh-subagent-codex']).toBe(manifest.version)
+})

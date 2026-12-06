@@ -1,4 +1,5 @@
 /** Check payloads and Host boot with private native-cache and Harness directories. */
+import { INTEL_PLUGINS } from '../src/intel-plugins.ts'
 import { execFile } from 'node:child_process'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -22,6 +23,9 @@ import { verifyRuntimeArchive } from './verify-runtime-archive.ts'
 export async function smokePreparedRuntime(
   root: string, node: string, resourcesRuntime: string, descriptor: DesktopRuntimeDescriptor,
 ): Promise<void> {
+  const inventory = new Set(descriptor.files.map(file => file.path))
+  const missing = Object.keys(INTEL_PLUGINS.dependencies).filter(name => !inventory.has(`node_modules/${name}/package.json`))
+  if (missing.length > 0) throw new Error(`desktop runtime: integrated plugins missing: ${missing.join(', ')}`)
   const cache = await mkdtemp(join(tmpdir(), 'desktop-native-smoke-'))
   const environment = { ...scrubWindowsSigningEnvironment(process.env), NODE_OPTIONS: '',
     NARB_NATIVE_CACHE_DIR: cache, NARB_DISABLE_NATIVE_CACHE: '0' }
